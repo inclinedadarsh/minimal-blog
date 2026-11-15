@@ -39,7 +39,7 @@ const Navbar = () => {
 									isActive(link.href)
 										? "text-foreground-title"
 										: "text-foreground-body",
-									"hover:text-foreground-title transition-colors font-mono",
+									"hover:text-foreground-title transition-colors",
 								)}
 								href={link.href}
 								target={link.openInNewTab ? "_blank" : "_self"}
@@ -75,7 +75,7 @@ const Navbar = () => {
 									isActive(link.href)
 										? "text-foreground-title"
 										: "text-foreground-body",
-									"hover:text-foreground-title transition-colors block py-2 font-mono",
+									"hover:text-foreground-title transition-colors block py-2",
 								)}
 								href={link.href}
 								target={link.openInNewTab ? "_blank" : "_self"}
