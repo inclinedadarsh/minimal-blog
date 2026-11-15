@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { ColumnDef, Row } from "@/types";
@@ -71,16 +71,21 @@ function PropertyDropdown({
 			<button
 				type="button"
 				onClick={() => setOpen(!open)}
-				className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md transition-colors bg-background border-border text-foreground-body hover:text-foreground-title hover:border-foreground-body/40"
+				className="chip inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md bg-background border-border text-foreground-body hover:text-foreground-title hover:border-foreground-body/40"
 			>
 				{label}
 				<span className="text-foreground-title font-semibold">
 					{selected}
 				</span>
-				<ChevronDown className="size-3" />
+				<ChevronDown
+					className={cn(
+						"size-3 transition-transform duration-200 motion-reduce:transition-none",
+						open && "rotate-180",
+					)}
+				/>
 			</button>
 			{open && (
-				<div className="absolute top-full left-0 mt-1 min-w-[180px] bg-popover border border-border rounded-md shadow-lg z-50 py-1">
+				<div className="menu-in absolute top-full left-0 mt-1 min-w-[180px] bg-popover border border-border rounded-md shadow-lg z-50 py-1">
 					{options.map(opt => (
 						<button
 							key={opt}
@@ -235,7 +240,11 @@ export default function ReadingKanban({
 				</div>
 			</div>
 
-			<div className="flex gap-4 overflow-x-auto pb-4">
+			{/* Re-keyed per grouping so regrouped columns fade in afresh. */}
+			<div
+				key={selectedProp}
+				className="swap-in flex gap-4 overflow-x-auto pb-4"
+			>
 				{groupedData.columns.map(col => (
 					<div
 						key={col.name}
@@ -309,7 +318,7 @@ function KanbanCard({
 	);
 
 	return (
-		<div className="bg-card border border-border rounded-md p-3 flex flex-col gap-1.5">
+		<div className="bg-card border border-border rounded-md p-3 flex flex-col gap-1.5 transition-colors hover:border-foreground-body/40">
 			{title && (
 				<p className="text-sm font-medium text-foreground-title leading-snug">
 					{href ? (
@@ -317,7 +326,7 @@ function KanbanCard({
 							href={href}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-foreground-title hover:underline underline-offset-2"
+							className="draw-link pb-px text-foreground-title"
 						>
 							{title}
 						</a>
@@ -331,10 +340,12 @@ function KanbanCard({
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-foreground-body hover:text-foreground-title transition-colors"
+					className="group inline-flex items-center gap-1 self-start font-mono text-[11px] text-foreground-body hover:text-foreground-title transition-colors"
 				>
 					{shortenUrl(href)}
-					<ExternalLink className="size-3" />
+					<span className="overflow-hidden">
+						<ArrowUpRight className="arrow-loop size-3" />
+					</span>
 				</a>
 			)}
 			{visibleProps.length > 0 && (

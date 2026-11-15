@@ -8,7 +8,7 @@ const Technology = ({ name }: { name: TechnologyNameType }) => {
 	return (
 		<div
 			key={name}
-			className="flex items-center gap-2 border border-border rounded-md py-1 px-2"
+			className="flex items-center gap-2 border border-border rounded-md py-1 px-2 transition-colors hover:border-foreground-body/40"
 		>
 			<Image
 				src={item.logo}

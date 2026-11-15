@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { ProjectItemType } from "@/types";
 import Technology from "./Technology";
 import MinimalLink from "./ui/minimal-link";
@@ -8,9 +9,18 @@ const ToyItem = ({
 	links,
 	technologies,
 	tags,
-}: ProjectItemType) => {
+	className,
+	style,
+}: ProjectItemType &
+	Pick<React.ComponentProps<"div">, "className" | "style">) => {
 	return (
-		<div className="border-b border-border pb-6 md:pb-5 pt-6 md:pt-5 first:pt-0 last:border-b-0">
+		<div
+			className={cn(
+				"border-b border-border pb-6 md:pb-5 pt-6 md:pt-5 first:pt-0 last:border-b-0",
+				className,
+			)}
+			style={style}
+		>
 			<h3 className="text-xl font-medium text-foreground-title mb-2">
 				{name}
 			</h3>

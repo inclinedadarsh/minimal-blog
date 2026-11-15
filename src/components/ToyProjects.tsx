@@ -2,8 +2,12 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { TOY_PROJECTS } from "@/constants";
-import { cn } from "@/lib/utils";
+import FilterChip from "./FilterChip";
+import Reveal from "./motion/Reveal";
 import ToyItem from "./ToyItem";
+
+/** Rows past this one share a delay, so a long list never keeps you waiting. */
+const MAX_STAGGER = 8;
 
 export default function ToyProjectsClient() {
 	const searchParams = useSearchParams();
@@ -36,43 +40,39 @@ export default function ToyProjectsClient() {
 	return (
 		<div className="space-y-6 md:space-y-5 mb-5 md:mb-10">
 			{allTags.length > 0 && (
-				<div className="flex flex-wrap gap-2">
-					<button
-						type="button"
+				<div className="swap-in flex flex-wrap gap-2">
+					<FilterChip
+						active={!selectedTag}
 						onClick={() => setSelectedTag(undefined)}
-						className={cn(
-							"text-sm px-2 py-[3px] transition-colors font-mono border",
-							!selectedTag &&
-								"bg-foreground-title/90 text-background",
-							selectedTag &&
-								"bg-background text-foreground-title",
-						)}
 					>
 						All
-					</button>
+					</FilterChip>
 					{allTags.map(tag => (
-						<button
+						<FilterChip
 							key={tag}
-							type="button"
+							active={selectedTag === tag}
 							onClick={() => setSelectedTag(tag)}
-							className={cn(
-								"text-sm px-2 py-[3px] transition-colors font-mono border",
-								selectedTag === tag &&
-									"bg-foreground-title/90 text-background",
-								selectedTag !== tag &&
-									"bg-background text-foreground-title",
-							)}
 						>
 							{tag}
-						</button>
+						</FilterChip>
 					))}
 				</div>
 			)}
-			<div>
-				{filteredProjects.map(project => (
-					<ToyItem key={project.name} {...project} />
+			{/* Re-keyed per tag so the filtered list settles in afresh. */}
+			<Reveal key={selectedTag ?? "all"}>
+				{filteredProjects.map((project, i) => (
+					<ToyItem
+						key={project.name}
+						{...project}
+						className="reveal-item"
+						style={
+							{
+								"--i": Math.min(i, MAX_STAGGER),
+							} as React.CSSProperties
+						}
+					/>
 				))}
-			</div>
+			</Reveal>
 		</div>
 	);
 }

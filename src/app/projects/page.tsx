@@ -1,49 +1,49 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import FilterChip from "@/components/FilterChip";
 import Projects from "@/components/Projects";
 import Technologies from "@/components/Technologies";
 import ToyProjectsClient from "@/components/ToyProjects";
-import { cn } from "@/lib/utils";
 
 type Tab = "portfolio" | "experiments";
 
 export default function ProjectsPage() {
 	const [activeTab, setActiveTab] = useState<Tab>("portfolio");
+	// Only the first load waits for the title and tabs; a tab click answers
+	// straight away.
+	const [switched, setSwitched] = useState(false);
+	const switchTo = (tab: Tab) => {
+		setSwitched(true);
+		setActiveTab(tab);
+	};
 
 	return (
 		<main className="md:mt-5">
-			<h1 className="text-3xl md:text-[40px] font-semibold font-serif mb-8 md:mb-12 text-foreground-title">
+			<h1 className="enter text-3xl md:text-[40px] font-semibold font-serif mb-8 md:mb-12 text-foreground-title">
 				Projects
 			</h1>
-			<div className="flex gap-2 mb-8">
-				<button
-					type="button"
-					onClick={() => setActiveTab("portfolio")}
-					className={cn(
-						"text-sm px-3 py-[5px] transition-colors font-mono border",
-						activeTab === "portfolio"
-							? "bg-foreground-title/90 text-background"
-							: "bg-background text-foreground-title",
-					)}
+			<div
+				className="enter flex gap-2 mb-8"
+				style={{ "--d": 100 } as React.CSSProperties}
+			>
+				<FilterChip
+					active={activeTab === "portfolio"}
+					onClick={() => switchTo("portfolio")}
+					className="px-3 py-[5px]"
 				>
 					Portfolio
-				</button>
-				<button
-					type="button"
-					onClick={() => setActiveTab("experiments")}
-					className={cn(
-						"text-sm px-3 py-[5px] transition-colors font-mono border",
-						activeTab === "experiments"
-							? "bg-foreground-title/90 text-background"
-							: "bg-background text-foreground-title",
-					)}
+				</FilterChip>
+				<FilterChip
+					active={activeTab === "experiments"}
+					onClick={() => switchTo("experiments")}
+					className="px-3 py-[5px]"
 				>
 					Experiments
-				</button>
+				</FilterChip>
 			</div>
 			{activeTab === "portfolio" ? (
-				<Projects />
+				<Projects initialDelay={switched ? 0 : 180} />
 			) : (
 				<Suspense fallback={<div>Loading...</div>}>
 					<ToyProjectsClient />

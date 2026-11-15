@@ -3,8 +3,8 @@
 import {
 	ArrowDown,
 	ArrowUp,
+	ArrowUpRight,
 	ChevronDown,
-	ExternalLink,
 	Search,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -86,7 +86,7 @@ function FilterDropdown({
 				type="button"
 				onClick={() => setOpen(!open)}
 				className={cn(
-					"inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md transition-colors",
+					"chip inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md",
 					selected.size > 0
 						? "bg-foreground-title/10 border-foreground-title/30 text-foreground-title"
 						: "bg-background border-border text-foreground-body hover:text-foreground-title hover:border-foreground-body/40",
@@ -98,10 +98,15 @@ function FilterDropdown({
 						{selected.size}
 					</span>
 				)}
-				<ChevronDown className="size-3" />
+				<ChevronDown
+					className={cn(
+						"size-3 transition-transform duration-200 motion-reduce:transition-none",
+						open && "rotate-180",
+					)}
+				/>
 			</button>
 			{open && (
-				<div className="absolute top-full left-0 mt-1 min-w-[160px] bg-popover border border-border rounded-md shadow-lg z-50 py-1">
+				<div className="menu-in absolute top-full left-0 mt-1 min-w-[160px] bg-popover border border-border rounded-md shadow-lg z-50 py-1">
 					{options.map(opt => {
 						const checked = selected.has(opt);
 						return (
@@ -239,7 +244,7 @@ export default function ReadingTable({
 						placeholder="Search..."
 						value={search}
 						onChange={e => setSearch(e.target.value)}
-						className="w-full h-9 pl-9 pr-3 text-sm bg-background border border-border rounded-md placeholder:text-foreground-body/50 focus:outline-none focus:ring-1 focus:ring-ring text-foreground-title"
+						className="w-full h-9 pl-9 pr-3 text-sm bg-background border border-border rounded-md placeholder:text-foreground-body/50 focus:outline-none focus:ring-1 focus:ring-ring hover:border-foreground-body/40 transition-[border-color,box-shadow] text-foreground-title"
 					/>
 				</div>
 				<div className="flex items-start justify-between gap-4">
@@ -262,7 +267,7 @@ export default function ReadingTable({
 						<button
 							type="button"
 							onClick={resetFilters}
-							className="shrink-0 text-xs text-foreground-body hover:text-foreground-title transition-colors mt-1"
+							className="swap-in shrink-0 text-xs text-foreground-body hover:text-foreground-title transition-colors mt-1"
 						>
 							Reset filters
 						</button>
@@ -288,9 +293,9 @@ export default function ReadingTable({
 									{col.name}
 									{sort?.column === col.name &&
 										(sort.dir === "asc" ? (
-											<ArrowUp className="size-3" />
+											<ArrowUp className="swap-in size-3" />
 										) : (
-											<ArrowDown className="size-3" />
+											<ArrowDown className="swap-in size-3" />
 										))}
 								</span>
 							</TableHead>
@@ -356,7 +361,7 @@ function renderCell(
 				href={href}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="text-foreground-title hover:underline underline-offset-2"
+				className="draw-link pb-px text-foreground-title"
 			>
 				{value}
 			</a>
@@ -378,10 +383,12 @@ function renderLink(value: string | null) {
 			href={value}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="inline-flex items-center gap-1 font-mono text-xs text-foreground-body hover:text-foreground-title transition-colors whitespace-nowrap"
+			className="group inline-flex items-center gap-1 font-mono text-xs text-foreground-body hover:text-foreground-title transition-colors whitespace-nowrap"
 		>
 			{shortenUrl(value)}
-			<ExternalLink className="size-3" />
+			<span className="overflow-hidden">
+				<ArrowUpRight className="arrow-loop size-3" />
+			</span>
 		</a>
 	);
 }

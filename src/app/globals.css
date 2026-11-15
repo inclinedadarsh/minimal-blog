@@ -426,6 +426,56 @@
 		100% 1px;
 }
 
+/* Same drawn underline, for titles that carry no resting rule. */
+.draw-link {
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 1px;
+	transition: background-size 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.draw-link:is(:hover, :focus-visible) {
+	background-size: 100% 1px;
+}
+
+/* Filter chips, tabs and toggles: give a little under the finger. */
+.chip {
+	transition:
+		color 150ms,
+		background-color 150ms,
+		border-color 150ms,
+		scale 150ms ease-out;
+}
+
+.chip:active {
+	scale: 0.96;
+}
+
+/* Content that swaps in place (a tab, a view): fade only, no travel. */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.swap-in {
+	animation: fade-in 300ms ease-out backwards;
+}
+
+/* Menus drop a few pixels out of their trigger. */
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.98);
+	}
+}
+
+.menu-in {
+	transform-origin: top left;
+	animation: menu-in 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* Booking button: the label rolls over to say what a click does. */
 .talk {
 	transition: scale 150ms ease-out;
@@ -468,6 +518,8 @@
 @media (prefers-reduced-motion: reduce) {
 	.enter,
 	.light-up,
+	.swap-in,
+	.menu-in,
 	.group:hover .arrow-loop,
 	.group:focus-visible .arrow-loop {
 		animation: none;
@@ -479,7 +531,8 @@
 
 	.swap > *,
 	.talk .talk-char,
-	.bio-link {
+	.bio-link,
+	.draw-link {
 		transition-duration: 0s;
 		transition-delay: 0s;
 	}

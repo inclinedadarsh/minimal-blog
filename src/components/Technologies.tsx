@@ -9,8 +9,14 @@ const Technologies = () => {
 		<Reveal>
 			<SectionHeading title="Technologies" className="mb-6" />
 			<div className="flex flex-wrap gap-2">
-				{Object.keys(TECHNOLOGIES).map(item => (
-					<Technology key={item} name={item as TechnologyNameType} />
+				{Object.keys(TECHNOLOGIES).map((item, i) => (
+					<div
+						key={item}
+						className="reveal-item"
+						style={{ "--i": 2 + i * 0.5 } as React.CSSProperties}
+					>
+						<Technology name={item as TechnologyNameType} />
+					</div>
 				))}
 			</div>
 		</Reveal>
