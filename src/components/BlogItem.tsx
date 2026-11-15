@@ -30,7 +30,6 @@ const BlogItem = ({
 				{blog.title}
 			</h3>
 			<div className="flex gap-4 text-foreground-body font-mono uppercase tracking-wider font-medium text-sm min-w-fit relative -top-px">
-				{blog.tags.length > 0 && <span>{blog.tags.join(" · ")}</span>}
 				<span className="swap">
 					<time dateTime={blog.datePublished}>{formatted}</time>
 					<span aria-hidden>{blog.readingMinutes} min read</span>

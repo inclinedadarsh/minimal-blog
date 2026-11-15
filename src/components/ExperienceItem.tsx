@@ -35,12 +35,7 @@ const ExperienceItem = ({
 				</div>
 			</div>
 			<p className="swap text-sm text-foreground-body max-[500px]:self-end font-mono uppercase tracking-wider font-medium">
-				<span className="flex items-center gap-2.5">
-					{workDuration.includes("Present") && (
-						<span aria-hidden className="live-dot" />
-					)}
-					{workDuration}
-				</span>
+				<span>{workDuration}</span>
 				<span aria-hidden className="flex items-center gap-1">
 					{hostOf(compnayWebsite)}
 					<ArrowUpRight size={14} />
