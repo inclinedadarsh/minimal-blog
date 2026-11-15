@@ -4,7 +4,7 @@
 
 ## SITE
 Name: Adarsh Dubey
-Description: Personal portfolio and blog of a Full Stack AI Engineer
+Description: Personal portfolio and blog of an AI Full Stack Engineer
 Author: Adarsh Dubey
 URL: https://adarshdubey.com
 
@@ -46,10 +46,9 @@ Sitemap: https://adarshdubey.com/sitemap.xml
 
 ## OWNER
 Name: Adarsh Dubey
-Bio: Full Stack AI Engineer with a passion for building in public and exploring
-     the frontiers of LLMs. Recently completed GSoC '25 with Google DeepMind,
-     currently exploring the tangents of AI from Tangent Lab. Core team member
-     at the WeMakeDevs community.
+Bio: AI Full Stack Engineer who builds AI products end to end. Director of
+     Engineering at WeMakeDevs. Built Gemma Facet with Google DeepMind for
+     GSoC '25. Explores the tangents of AI at Tangent Lab.
 
      Expertise spans machine learning, natural language processing, and modern
      web development. Actively researching and experimenting with small language
@@ -78,14 +77,14 @@ Contact:
 
 ## EXPERIENCE
 Current:
-  - Tangent Lab: Experimental one-person AI lab (May 2026 — Present)
+  - Tangent Lab: Experimental one-person AI lab (Aug 2026 — Present)
     Website: https://tangentlab.xyz
+  - WeMakeDevs: Director of Engineering (2025 — Present)
+    Website: https://wemakedevs.org
 
 Past:
   - Google DeepMind: GSoC '25 contributor (May 2025 — Sept 2025)
     Website: https://deepmind.google
-  - WeMakeDevs: Web developer & core team member (2023 — 2025)
-    Website: https://wemakedevs.org
 
 ## PORTFOLIO PROJECTS
 1. Facet: Gemma Finetuner

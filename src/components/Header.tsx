@@ -10,7 +10,7 @@ const Header = () => {
 					Adarsh Dubey
 				</h1>
 				<span className="hidden sm:block text-foreground-body font-mono uppercase tracking-wider font-medium text-sm">
-					{"{"}Full Stack AI Engineer{"}"}
+					{"{"}AI Full Stack Engineer{"}"}
 				</span>
 			</div>
 			<div className="mt-8 flex gap-x-4 md:gap-6 flex-wrap">
@@ -19,8 +19,20 @@ const Header = () => {
 				))}
 			</div>
 			<p className="mt-2 mb-10 md:mb-20 text-foreground-body leading-[165%] max-w-2xl">
-				AI full stack engineer who loves building end-to-end products. I
-				recently completed the{" "}
+				AI full stack engineer who loves building end-to-end products.
+				I'm the{" "}
+				<span className="text-foreground-title">
+					Director of Engineering at{" "}
+					<Link
+						href="https://wemakedevs.org"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="underline underline-offset-2 decoration-muted-foreground/20 hover:no-underline hover:text-foreground-body transition-colors"
+					>
+						WeMakeDevs
+					</Link>
+				</span>
+				, I completed the{" "}
 				<span className="text-foreground-title">
 					<Link
 						href="https://summerofcode.withgoogle.com/archive/2025/projects/6ep1Zcf2"

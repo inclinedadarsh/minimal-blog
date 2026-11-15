@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 		template: "%s | Adarsh Dubey",
 	},
 	description:
-		"Adarsh Dubey is a web developr and machine learning engineer.",
+		"Adarsh Dubey is an AI full stack engineer who builds AI products end to end.",
 };
 
 export default function RootLayout({

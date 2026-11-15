@@ -6,7 +6,8 @@ const BlogItem = ({ blog }: { blog: BlogMetadata }) => {
 
 	const formatted = `${d.toLocaleString("en-US", {
 		month: "short",
-	})} ${String(d.getDate()).padStart(2, "0")}`;
+		timeZone: "UTC",
+	})} ${String(d.getUTCDate()).padStart(2, "0")}, ${d.getUTCFullYear()}`;
 
 	return (
 		<Link
@@ -17,12 +18,10 @@ const BlogItem = ({ blog }: { blog: BlogMetadata }) => {
 			<h3 className="text-foreground-title group-hover:text-foreground-body transition-colors font-medium text-pretty grow">
 				{blog.title}
 			</h3>
-			<time
-				dateTime={blog.datePublished}
-				className="text-foreground-body font-mono uppercase tracking-wider font-medium text-sm min-w-fit relative -top-px"
-			>
-				{formatted}
-			</time>
+			<div className="flex gap-4 text-foreground-body font-mono uppercase tracking-wider font-medium text-sm min-w-fit relative -top-px">
+				{blog.tags.length > 0 && <span>{blog.tags.join(" · ")}</span>}
+				<time dateTime={blog.datePublished}>{formatted}</time>
+			</div>
 		</Link>
 	);
 };

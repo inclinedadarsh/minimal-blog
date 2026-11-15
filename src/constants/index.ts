@@ -22,6 +22,7 @@ import {
 } from "@/assets/technologies";
 import type {
 	ExperienceItemType,
+	FeaturedProjectType,
 	LinkType,
 	ProjectItemType,
 	TechnologyType,
@@ -94,9 +95,16 @@ export const EXPERIENCE_ITEMS: ExperienceItemType[] = [
 	{
 		companyName: "Tangent Lab",
 		companyLogo: tangentLabLogo,
-		workTitle: "Experimental one-person AI lab.",
-		workDuration: "May 2026 — Present",
+		workTitle: "Experimental one-person AI lab",
+		workDuration: "Aug 2026 — Present",
 		compnayWebsite: "https://tangentlab.xyz",
+	},
+	{
+		companyName: "WeMakeDevs",
+		companyLogo: wemakedevsLogo,
+		workTitle: "Director of Engineering",
+		workDuration: "2025 — Present",
+		compnayWebsite: "https://wemakedevs.org",
 	},
 	{
 		companyName: "Google DeepMind",
@@ -104,13 +112,6 @@ export const EXPERIENCE_ITEMS: ExperienceItemType[] = [
 		workTitle: "GSoC '25 contributor",
 		workDuration: "May 2025 — Sept 2025",
 		compnayWebsite: "https://deepmind.google",
-	},
-	{
-		companyName: "WeMakeDevs",
-		companyLogo: wemakedevsLogo,
-		workTitle: "Web developer & core team member",
-		workDuration: "2023 — 2025",
-		compnayWebsite: "https://wemakedevs.org",
 	},
 ];
 
@@ -347,5 +348,26 @@ export const PROJECTS: ProjectItemType[] = [
 			},
 		],
 		technologies: ["python"],
+	},
+];
+
+export const FEATURED_PROJECTS: FeaturedProjectType[] = [
+	{
+		name: "Gemma Facet",
+		summary: "Fine-tune Gemma models end to end, no jargon required",
+		kind: "Platform",
+		href: "https://github.com/gemma-facet",
+	},
+	{
+		name: "FastAPI MCP Inspect",
+		summary: "Let AI agents inspect your FastAPI routes at runtime",
+		kind: "PyPI package",
+		href: "https://github.com/inclinedadarsh/fastapi-mcp-inspect",
+	},
+	{
+		name: "Incliarray",
+		summary: "PyTorch-like N-dimensional arrays with autograd, in C++",
+		kind: "Library",
+		href: "https://github.com/inclinedadarsh/incliarray",
 	},
 ];

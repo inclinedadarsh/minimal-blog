@@ -9,6 +9,13 @@ export type ExperienceItemType = {
 	compnayWebsite: string;
 };
 
+export type FeaturedProjectType = {
+	name: string;
+	summary: string;
+	kind: string;
+	href: string;
+};
+
 export type TechnologyType = {
 	name: string;
 	logo: StaticImageData;
