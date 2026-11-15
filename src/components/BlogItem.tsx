@@ -1,7 +1,14 @@
 import Link from "next/link";
 import type { BlogMetadata } from "@/lib/blogs";
+import { cn } from "@/lib/utils";
 
-const BlogItem = ({ blog }: { blog: BlogMetadata }) => {
+const BlogItem = ({
+	blog,
+	className,
+}: {
+	blog: BlogMetadata;
+	className?: string;
+}) => {
 	const d = new Date(blog.datePublished);
 
 	const formatted = `${d.toLocaleString("en-US", {
@@ -12,15 +19,22 @@ const BlogItem = ({ blog }: { blog: BlogMetadata }) => {
 	return (
 		<Link
 			key={blog.slug}
-			className="flex flex-col md:flex-row items-baseline gap-1 md:gap-4 group hover:text-foreground-body transition-colors"
+			data-row
+			className={cn(
+				"flex flex-col md:flex-row items-baseline gap-1 md:gap-4 group outline-none",
+				className,
+			)}
 			href={`/blogs/${blog.slug}`}
 		>
-			<h3 className="text-foreground-title group-hover:text-foreground-body transition-colors font-medium text-pretty grow">
+			<h3 className="text-foreground-title font-medium text-pretty grow">
 				{blog.title}
 			</h3>
 			<div className="flex gap-4 text-foreground-body font-mono uppercase tracking-wider font-medium text-sm min-w-fit relative -top-px">
 				{blog.tags.length > 0 && <span>{blog.tags.join(" · ")}</span>}
-				<time dateTime={blog.datePublished}>{formatted}</time>
+				<span className="swap">
+					<time dateTime={blog.datePublished}>{formatted}</time>
+					<span aria-hidden>{blog.readingMinutes} min read</span>
+				</span>
 			</div>
 		</Link>
 	);

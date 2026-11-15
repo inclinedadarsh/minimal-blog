@@ -1,21 +1,31 @@
 import { EXPERIENCE_ITEMS } from "@/constants";
 import ExperienceItem from "./ExperienceItem";
+import HoverList from "./motion/HoverList";
+import Reveal from "./motion/Reveal";
+import SectionHeading from "./SectionHeading";
+
+/** On first load, wait for the hero sequence before this section follows. */
+const AFTER_HERO = 350;
 
 const Experience = () => {
 	return (
-		<div className="mb-10 md:mb-20 space-y-3">
-			<div className="flex items-center gap-6">
-				<h2 className="text-xl font-mono uppercase text-foreground-title shrink-0">
-					Career highlights
-				</h2>
-				<div className="w-full h-[1px] bg-border" />
-			</div>
-			<div className="">
-				{EXPERIENCE_ITEMS.map(item => (
-					<ExperienceItem key={item.companyName} {...item} />
+		<Reveal className="mb-10 md:mb-20 space-y-3" initialDelay={AFTER_HERO}>
+			<SectionHeading
+				title="Career highlights"
+				initialDelay={AFTER_HERO}
+			/>
+			<HoverList>
+				{EXPERIENCE_ITEMS.map((item, i) => (
+					<div
+						key={item.companyName}
+						className="reveal-item"
+						style={{ "--i": i + 2 } as React.CSSProperties}
+					>
+						<ExperienceItem {...item} />
+					</div>
 				))}
-			</div>
-		</div>
+			</HoverList>
+		</Reveal>
 	);
 };
 

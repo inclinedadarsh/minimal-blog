@@ -1,44 +1,53 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FEATURED_PROJECTS } from "@/constants";
+import { hostOf } from "@/lib/utils";
+import HoverList from "./motion/HoverList";
+import Reveal from "./motion/Reveal";
+import SectionHeading from "./SectionHeading";
 import MinimalLink from "./ui/minimal-link";
 
 const FeaturedProjects = () => {
 	return (
-		<div className="mb-10 md:mb-20 space-y-3">
-			<div className="flex items-center gap-6">
-				<h2 className="text-xl font-mono uppercase text-foreground-title shrink-0">
-					Selected work
-				</h2>
-				<div className="w-full h-[1px] bg-border" />
+		<Reveal className="mb-10 md:mb-20 space-y-3">
+			<SectionHeading title="Selected work">
 				<MinimalLink
 					link={{ label: "all projects", href: "/projects" }}
-					className="shrink-0"
 				/>
-			</div>
-			<div>
-				{FEATURED_PROJECTS.map(project => (
+			</SectionHeading>
+			<HoverList>
+				{FEATURED_PROJECTS.map((project, i) => (
 					<Link
 						key={project.name}
 						href={project.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						className="flex max-[500px]:flex-col flex-row justify-between max-[500px]:items-start items-center gap-2 md:gap-4 py-4 group"
+						data-hover-item
+						className="reveal-item flex max-[500px]:flex-col flex-row justify-between max-[500px]:items-start items-center gap-2 md:gap-4 py-4 group outline-none"
+						style={{ "--i": i + 2 } as React.CSSProperties}
 					>
 						<div className="flex flex-col">
-							<h3 className="font-medium text-lg text-foreground-title group-hover:text-foreground-body transition-colors">
+							<h3 className="font-medium text-lg text-foreground-title">
 								{project.name}
 							</h3>
 							<p className="text-sm md:text-base text-foreground-body">
 								{project.summary}
 							</p>
 						</div>
-						<p className="text-sm text-foreground-body max-[500px]:self-end font-mono uppercase tracking-wider font-medium shrink-0">
-							{project.kind}
+						<p className="swap text-sm text-foreground-body max-[500px]:self-end font-mono uppercase tracking-wider font-medium shrink-0">
+							<span>{project.kind}</span>
+							<span
+								aria-hidden
+								className="flex items-center gap-1"
+							>
+								{hostOf(project.href)}
+								<ArrowUpRight size={14} />
+							</span>
 						</p>
 					</Link>
 				))}
-			</div>
-		</div>
+			</HoverList>
+		</Reveal>
 	);
 };
 

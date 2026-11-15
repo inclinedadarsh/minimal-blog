@@ -276,3 +276,270 @@
 		@apply my-6 border-l-4 border-neutral-200 dark:border-neutral-800 pl-4 italic text-foreground/80;
 	}
 }
+
+/* ───────────────────────── Motion ─────────────────────────
+   Quiet by default. Entrances are short fades; the one flourish is the
+   sand rule. Hover effects exist to tell you something: where a link
+   goes, how long a post is, what a button does. */
+
+@keyframes settle-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+
+@keyframes drift-in {
+	from {
+		opacity: 0;
+		transform: translate(var(--dx, 0), var(--dy, 0));
+		filter: blur(2px);
+	}
+}
+
+@keyframes light-up {
+	from {
+		color: var(--foreground-body);
+	}
+}
+
+@keyframes arrow-loop {
+	0% {
+		transform: translate(0, 0);
+		opacity: 1;
+	}
+	45% {
+		transform: translate(70%, -70%);
+		opacity: 0;
+	}
+	46% {
+		transform: translate(-70%, 70%);
+		opacity: 0;
+	}
+	100% {
+		transform: translate(0, 0);
+		opacity: 1;
+	}
+}
+
+@keyframes live-pulse {
+	70%,
+	100% {
+		transform: scale(2.6);
+		opacity: 0;
+	}
+}
+
+/* Page-load sequence. `--d` is the delay in ms. */
+.enter {
+	animation: settle-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+/* Phrases in the bio that light up one after another. */
+.light-up {
+	animation: light-up 600ms ease-out backwards;
+	animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+/* Scroll reveals, driven by <Reveal>. */
+.title-char {
+	display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-inview] .reveal-item {
+		animation: settle-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 50ms);
+	}
+
+	[data-inview] .title-char {
+		animation: drift-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 18ms);
+	}
+
+	[data-reveal]:not([data-inview]) :is(.reveal-item, .title-char) {
+		opacity: 0;
+	}
+}
+
+/* Sand rules paint themselves on canvas; this is the static stand-in. */
+.sand-fallback {
+	opacity: 0;
+}
+
+/* Arrow leaves top-right and comes back in from bottom-left. */
+.group:hover .arrow-loop,
+.group:focus-visible .arrow-loop {
+	animation: arrow-loop 500ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Swap: two stacked labels; hovering the parent .group rolls the second
+   one in. Used to reveal where a row leads or how long a post is. */
+.swap {
+	display: inline-grid;
+	overflow: hidden;
+}
+
+.swap > * {
+	grid-area: 1 / 1;
+	justify-self: end;
+	transition: transform 350ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.swap > :last-child {
+	transform: translateY(1.7em);
+}
+
+.group:is(:hover, :focus-visible) .swap > :first-child {
+	transform: translateY(-1.7em);
+}
+
+.group:is(:hover, :focus-visible) .swap > :last-child {
+	transform: none;
+}
+
+/* Lists where hovering one row lets the others step back. */
+.focus-list [data-row] {
+	transition:
+		opacity 300ms ease-out,
+		color 150ms;
+}
+
+.focus-list:has([data-row]:hover) [data-row]:not(:hover) {
+	opacity: 0.45;
+}
+
+/* Links inside the bio: the underline draws across and a small tag
+   says where the link goes. */
+.bio-link {
+	position: relative;
+	padding-bottom: 1px;
+	background-image:
+		linear-gradient(currentColor, currentColor),
+		linear-gradient(
+			color-mix(in oklab, var(--muted-foreground) 25%, transparent),
+			color-mix(in oklab, var(--muted-foreground) 25%, transparent)
+		);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size:
+		0% 1px,
+		100% 1px;
+	transition: background-size 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bio-link::after {
+	content: attr(data-host) " ↗";
+	position: absolute;
+	left: 0;
+	bottom: 100%;
+	padding: 1px 6px;
+	border: 1px solid var(--border);
+	background: var(--background);
+	color: var(--foreground-body);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	line-height: 1.6;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(3px);
+	transition:
+		opacity 200ms ease-out,
+		transform 200ms ease-out;
+}
+
+.bio-link:is(:hover, :focus-visible) {
+	background-size:
+		100% 1px,
+		100% 1px;
+}
+
+.bio-link:is(:hover, :focus-visible)::after {
+	opacity: 1;
+	transform: none;
+}
+
+/* Booking button: the label rolls over to say what a click does. */
+.talk {
+	transition: scale 150ms ease-out;
+}
+
+.talk:active {
+	scale: 0.96;
+}
+
+.talk-stack {
+	display: grid;
+	overflow: hidden;
+}
+
+.talk-row {
+	grid-area: 1 / 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.talk-char {
+	display: inline-block;
+	transition: transform 400ms cubic-bezier(0.6, 0, 0.2, 1);
+	transition-delay: calc(var(--i, 0) * 12ms);
+}
+
+.talk-row-alt .talk-char {
+	transform: translateY(1.7em);
+}
+
+.talk:is(:hover, :focus-visible) .talk-row-base .talk-char {
+	transform: translateY(-1.7em);
+}
+
+.talk:is(:hover, :focus-visible) .talk-row-alt .talk-char {
+	transform: none;
+}
+
+/* Marks a role that is still ongoing. */
+.live-dot {
+	position: relative;
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 9999px;
+	background: var(--link);
+}
+
+.live-dot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: inherit;
+	opacity: 0.6;
+	animation: live-pulse 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.enter,
+	.light-up,
+	.live-dot::after,
+	.group:hover .arrow-loop,
+	.group:focus-visible .arrow-loop {
+		animation: none;
+	}
+
+	.sand-fallback {
+		opacity: 1;
+	}
+
+	.swap > *,
+	.talk .talk-char,
+	.bio-link,
+	.bio-link::after {
+		transition-duration: 0s;
+		transition-delay: 0s;
+	}
+}

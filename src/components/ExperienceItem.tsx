@@ -1,5 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { hostOf } from "@/lib/utils";
 import type { ExperienceItemType } from "@/types";
 
 const ExperienceItem = ({
@@ -14,7 +16,8 @@ const ExperienceItem = ({
 			href={compnayWebsite}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="flex max-[500px]:flex-col flex-row justify-between max-[500px]:items-start items-center gap-2 md:gap-4 py-4 rounded-md group"
+			data-hover-item
+			className="flex max-[500px]:flex-col flex-row justify-between max-[500px]:items-start items-center gap-2 md:gap-4 py-4 group outline-none"
 		>
 			<div className="flex items-center gap-4">
 				<Image
@@ -31,8 +34,17 @@ const ExperienceItem = ({
 					</p>
 				</div>
 			</div>
-			<p className="text-sm text-foreground-body max-[500px]:self-end font-mono uppercase tracking-wider font-medium">
-				{workDuration}
+			<p className="swap text-sm text-foreground-body max-[500px]:self-end font-mono uppercase tracking-wider font-medium">
+				<span className="flex items-center gap-2.5">
+					{workDuration.includes("Present") && (
+						<span aria-hidden className="live-dot" />
+					)}
+					{workDuration}
+				</span>
+				<span aria-hidden className="flex items-center gap-1">
+					{hostOf(compnayWebsite)}
+					<ArrowUpRight size={14} />
+				</span>
 			</p>
 		</Link>
 	);

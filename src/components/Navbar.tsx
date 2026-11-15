@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import TalkButton from "@/components/motion/TalkButton";
 import { NAV_LINKS } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ const Navbar = () => {
 
 	return (
 		<nav id="navbar" className="py-5 md:py-10">
-			<div className="flex justify-between items-center">
+			<div className="enter flex justify-between items-center">
 				{/* Mobile menu button */}
 				<button
 					type="button"
@@ -55,19 +55,7 @@ const Navbar = () => {
 					))}
 				</ul>
 
-				<Button
-					asChild
-					size="sm"
-					className="bg-white text-black hover:bg-white/90"
-				>
-					<Link
-						href="https://cal.com/adarshdubey"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Let's talk
-					</Link>
-				</Button>
+				<TalkButton />
 			</div>
 
 			{/* Mobile navigation */}

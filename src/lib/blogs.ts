@@ -12,6 +12,8 @@ export type BlogMetadata = {
 	seoDescription?: string;
 	tags: string[];
 	notebookLM?: string;
+	/** Estimated at 220 words per minute. */
+	readingMinutes: number;
 };
 
 export async function getAllBlogs(): Promise<BlogMetadata[]> {
@@ -26,7 +28,8 @@ export async function getAllBlogs(): Promise<BlogMetadata[]> {
 			const fileContents = await fs.readFile(fullPath, "utf8");
 
 			// Use gray-matter to parse the post metadata section
-			const { data } = matter(fileContents);
+			const { data, content } = matter(fileContents);
+			const words = content.trim().split(/\s+/).length;
 
 			return {
 				slug,
@@ -36,6 +39,7 @@ export async function getAllBlogs(): Promise<BlogMetadata[]> {
 				seoDescription: data.seoDescription,
 				tags: data.tags || [],
 				notebookLM: data.notebookLM,
+				readingMinutes: Math.max(1, Math.round(words / 220)),
 			};
 		}),
 	);

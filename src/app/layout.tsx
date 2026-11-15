@@ -47,6 +47,13 @@ export default function RootLayout({
 					"font-sans antialiased max-w-3xl px-5 lg:px-0 mx-auto dark"
 				}
 			>
+				<noscript>
+					<style>
+						{
+							"[data-reveal] :is(.reveal-item,.title-char){opacity:1!important}.sand-fallback{opacity:1!important}"
+						}
+					</style>
+				</noscript>
 				<Navbar />
 				{children}
 				<Footer />
