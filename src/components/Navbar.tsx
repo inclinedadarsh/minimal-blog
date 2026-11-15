@@ -55,7 +55,7 @@ const Navbar = () => {
 					))}
 				</ul>
 
-				<TalkButton />
+				<TalkButton variant="outline" />
 			</div>
 
 			{/* Mobile navigation */}
