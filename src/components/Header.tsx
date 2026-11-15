@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { HEADER_LINKS } from "@/constants";
-import { hostOf } from "@/lib/utils";
 import MinimalLink from "./ui/minimal-link";
 
 const delay = (ms: number) => ({ "--d": ms }) as React.CSSProperties;
 
-/** Inline link in the bio; on hover it shows where it leads. */
+/** Inline link in the bio; the underline draws across on hover. */
 const BioLink = ({
 	href,
 	children,
@@ -17,7 +16,6 @@ const BioLink = ({
 		href={href}
 		target="_blank"
 		rel="noopener noreferrer"
-		data-host={hostOf(href)}
 		className="bio-link"
 	>
 		{children}
@@ -74,8 +72,8 @@ const Header = () => {
 					exploring the tangents of AI from{" "}
 					<BioLink href="https://tangentlab.xyz">Tangent Lab</BioLink>
 				</span>
-				. I speak at tech meetups, write blogs, and when I'm not lost in
-				code, I'm probably playing badminton or enjoying misal pav.
+				. When I'm not lost in code, I'm probably speaking at a local
+				tech meetup or playing badminton.
 			</p>
 		</div>
 	);
