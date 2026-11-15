@@ -4,7 +4,6 @@ import Script from "next/script";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { HackModeProvider } from "@/contexts/hack-mode";
 
 const _inter = Inter({
 	variable: "--font-inter",
@@ -48,11 +47,9 @@ export default function RootLayout({
 					"font-sans antialiased max-w-3xl px-5 lg:px-0 mx-auto dark"
 				}
 			>
-				<HackModeProvider>
-					<Navbar />
-					{children}
-					<Footer />
-				</HackModeProvider>
+				<Navbar />
+				{children}
+				<Footer />
 				<Script
 					async
 					data-website-id={process.env.NEXT_PUBLIC_UMAMI_ID || ""}

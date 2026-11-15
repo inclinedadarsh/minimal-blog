@@ -4,13 +4,12 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { NAV_LINKS } from "@/constants";
-import { useHackMode } from "@/contexts/hack-mode";
 import { cn } from "@/lib/utils";
 
 const Navbar = () => {
 	const pathname = usePathname();
-	const { isHackMode, toggleHackMode } = useHackMode();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
 	const isActive = (href: string) => {
@@ -21,27 +20,6 @@ const Navbar = () => {
 	return (
 		<nav id="navbar" className="py-5 md:py-10">
 			<div className="flex justify-between items-center">
-				<div className="flex items-center gap-4">
-					<button
-						type="button"
-						className={cn(
-							"w-5 h-5 rounded-full transition-all duration-300 cursor-pointer",
-							isHackMode
-								? "bg-black shadow-[0_0_6px_#00ff00] animate-pulse"
-								: "bg-green-500",
-						)}
-						onClick={toggleHackMode}
-						aria-label="Toggle hack mode"
-					/>
-					<Link
-						className="text-foreground-title px-2 py-1 border border-border rounded-sm leading-[150%] hover:border-foreground-body/40 transition-colors w-fit"
-						href="https://cal.com/adarshdubey"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Let's talk
-					</Link>
-				</div>
 				{/* Mobile menu button */}
 				<button
 					type="button"
@@ -76,6 +54,20 @@ const Navbar = () => {
 						</li>
 					))}
 				</ul>
+
+				<Button
+					asChild
+					size="sm"
+					className="bg-white text-black hover:bg-white/90"
+				>
+					<Link
+						href="https://cal.com/adarshdubey"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Let's talk
+					</Link>
+				</Button>
 			</div>
 
 			{/* Mobile navigation */}
