@@ -9,7 +9,7 @@ Author: Adarsh Dubey
 URL: https://adarshdubey.com
 
 ## CONTENT
-Type: Technical blog posts, project documentation, devlogs, reading list, and experimental projects
+Type: Technical blog posts, project documentation, reading list, and experimental projects
 Topics: Machine learning, deep learning, NLP/LLMs (BPE tokenization, fine-tuning, SLMs),
         web development (Next.js, React, TypeScript, FastAPI, Tailwind CSS), system design,
         MCP (Model Context Protocol), autograd engines, tooling and infrastructure,
@@ -20,7 +20,6 @@ Pages: 6 main sections:
     / (home) — landing page with header, career highlights, top 5 blog posts
     /projects — portfolio projects + experimental/toy projects + technologies used
     /blogs — 18 published articles with tag-based filtering
-    /logs — devlogs (fetched from GitHub)
     /reading — curated reading list (blogs, books, resources)
 Blog posts cover:
     - MCP server for FastAPI
