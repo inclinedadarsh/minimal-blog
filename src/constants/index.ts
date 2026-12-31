@@ -288,6 +288,22 @@ export const NAV_LINKS: LinkType[] = [
 
 export const PROJECTS: ProjectItemType[] = [
 	{
+		name: "Keyless: Voice Typing for Android",
+		description:
+			"Open source, free to use and completely offline speech to text app that can type in any Android app. Powered by TinyASR, Telegram's speech recognition engine.",
+		links: [
+			{
+				label: "join the beta",
+				href: "/keyless",
+			},
+			{
+				label: "github",
+				href: "https://github.com/inclinedadarsh/keyless",
+				openInNewTab: true,
+			},
+		],
+	},
+	{
 		name: "Facet: Gemma Finetuner",
 		description:
 			"An end-to-end platform that lets users preprocess datasets, fine-tune Gemma models, run inference, and export them in different formats.",
@@ -347,6 +363,12 @@ export const PROJECTS: ProjectItemType[] = [
 ];
 
 export const FEATURED_PROJECTS: FeaturedProjectType[] = [
+	{
+		name: "Keyless",
+		summary: "Type with your voice in any Android app, completely offline",
+		kind: "Android app",
+		href: "https://adarshdubey.com/keyless",
+	},
 	{
 		name: "Gemma Facet",
 		summary: "Fine-tune Gemma models end to end, no jargon required",

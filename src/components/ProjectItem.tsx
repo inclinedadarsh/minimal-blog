@@ -18,11 +18,13 @@ const ProjectItem = ({
 			<p className="text-foreground-body leading-relaxed mb-4">
 				{description}
 			</p>
-			<div className="flex flex-wrap gap-2 mb-4">
-				{technologies?.map(technology => (
-					<Technology key={technology} name={technology} />
-				))}
-			</div>
+			{technologies && (
+				<div className="flex flex-wrap gap-2 mb-4">
+					{technologies.map(technology => (
+						<Technology key={technology} name={technology} />
+					))}
+				</div>
+			)}
 			<div className="flex gap-4 shrink-0">
 				{links.map(link => (
 					<MinimalLink key={link.label} link={link} />
