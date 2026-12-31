@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 const STEPS = [
 	{
 		title: "Join the Google Group",
-		body: "Sign in with your Google account and tap “Join group”. Google Play only lets members into the beta.",
-		action: "Join the group",
+		body: "On the group page, tap “Join group” and confirm. If you don't see that button, sign in first. Once you've joined, Google may say you don't have permission to access the content. That's fine, you're in. Come back here for step 2.",
+		action: "Open the group page",
 		href: KEYLESS_BETA_LINKS.group,
 	},
 	{
 		title: "Become a tester",
-		body: "Open the beta page on Google Play and tap “Become a tester”.",
-		action: "Become a tester",
+		body: "On the Google Play page, tap “Become a tester”. Then come back here for step 3.",
+		action: "Open the beta page",
 		href: KEYLESS_BETA_LINKS.optIn,
 	},
 	{

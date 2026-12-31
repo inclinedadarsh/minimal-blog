@@ -16,8 +16,11 @@ export const KEYLESS_BETA_LINKS: Record<
 	"group" | "optIn" | "install",
 	string | null
 > = {
-	/** Google Group whose members may join the test. */
-	group: "https://groups.google.com/g/keyless",
+	/**
+	 * Google Group whose members may join the test. The About page, because the
+	 * group's main page shows non-members a permission error.
+	 */
+	group: "https://groups.google.com/g/keyless/about",
 	/** Opt-in page, from Play Console → Closed testing → Testers. */
 	optIn: "https://play.google.com/apps/testing/com.infiniteants.keyless",
 	/** The app's Google Play listing. */
